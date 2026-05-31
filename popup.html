@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Claude Token Counter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 290px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      background: #12121c;
+      color: #c0c0d0;
+      padding: 18px 16px;
+    }
+    h1 { font-size: 13px; font-weight: 700; color: #a78bfa; margin-bottom: 14px; display: flex; align-items: center; gap: 7px; letter-spacing: 0.06em; }
+    .section { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 11px 13px; margin-bottom: 10px; }
+    .section-title { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+    .price-row { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px; color: #888; }
+    .price-row:last-child { margin-bottom: 0; }
+    .price-row strong { color: #c0c0d0; }
+    .price-in  { color: #60a5fa; }
+    .price-out { color: #fb923c; }
+    .note { font-size: 10px; color: #555; line-height: 1.6; }
+    .note b { color: #facc15; }
+    button { width: 100%; padding: 9px; background: linear-gradient(135deg, #7c3aed, #a855f7); border: none; border-radius: 7px; color: white; font-size: 12px; font-weight: 600; cursor: pointer; letter-spacing: 0.05em; transition: opacity 0.2s; margin-top: 4px; }
+    button:hover { opacity: 0.85; }
+    .footer { font-size: 10px; color: #444; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>⚡ Token Counter v2</h1>
+
+  <div class="section">
+    <div class="section-title">Pricing (per 1M tokens)</div>
+    <div class="price-row"><strong>Sonnet 4.6</strong> <span><span class="price-in">$3 in</span> / <span class="price-out">$15 out</span></span></div>
+    <div class="price-row"><strong>Opus 4.6</strong>   <span><span class="price-in">$15 in</span> / <span class="price-out">$75 out</span></span></div>
+    <div class="price-row"><strong>Haiku 4.5</strong>  <span><span class="price-in">$0.80 in</span> / <span class="price-out">$4 out</span></span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">How output is estimated</div>
+    <div class="note">
+      Output tokens are predicted from prompt signals:<br>
+      <b>Generation tasks</b> (write, build, code) → higher ratio<br>
+      <b>Questions</b> (what, when, who?) → lower ratio<br>
+      Accuracy: <b>±20–30%</b> — use as a guide only.
+    </div>
+  </div>
+
+  <button id="show-btn">Show Counter Bar</button>
+  <div class="footer">Works on claude.ai · Estimates only</div>
+  <script src="popup.js"></script>
+</body>
+</html>

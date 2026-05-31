@@ -1,0 +1,190 @@
+/* Claude Token Counter v2 - Full breakdown styles */
+
+#ctc-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 6px;
+  background: rgba(18, 18, 28, 0.96);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  font-size: 12px;
+  color: #c0c0d0;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.ctc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 7px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.03);
+}
+.ctc-icon { font-size: 14px; line-height: 1; }
+.ctc-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a78bfa;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex: 1;
+}
+.ctc-controls { display: flex; align-items: center; gap: 8px; }
+
+.ctc-model-select {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  color: #c0c0d0;
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  outline: none;
+}
+.ctc-model-select:hover { background: rgba(255,255,255,0.12); }
+
+.ctc-close {
+  background: transparent;
+  border: none;
+  color: #555;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.ctc-close:hover { color: #f87171; }
+
+/* ── Grid ── */
+.ctc-grid {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 14px 6px;
+  gap: 5px;
+}
+
+.ctc-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.ctc-row-icon { font-size: 13px; width: 18px; text-align: center; flex-shrink: 0; }
+
+.ctc-row-label {
+  flex: 1;
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.ctc-bold { font-weight: 700 !important; color: #d0d0e0 !important; }
+
+.ctc-est-tag {
+  font-size: 9px;
+  background: rgba(251,191,36,0.18);
+  color: #fbbf24;
+  border-radius: 3px;
+  padding: 1px 4px;
+  letter-spacing: 0.05em;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.ctc-pill {
+  min-width: 58px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.06);
+  color: #c0c0d0;
+  flex-shrink: 0;
+  transition: color 0.2s, background 0.2s;
+}
+.ctc-pill-warn   { color: #facc15; background: rgba(250,204,21,0.12); }
+.ctc-pill-danger { color: #f87171; background: rgba(248,113,113,0.12); }
+.ctc-pill-total  { background: rgba(167,139,250,0.10); color: #a78bfa; }
+
+.ctc-arrow { color: #444; font-size: 11px; flex-shrink: 0; }
+
+.ctc-cost-cell {
+  min-width: 70px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.ctc-blue   { color: #60a5fa; }
+.ctc-orange { color: #fb923c; }
+.ctc-green  { color: #4ade80; font-size: 13px; }
+
+.ctc-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+  margin: 3px 0;
+}
+.ctc-total-row { padding-top: 2px; }
+
+/* ── Footer bar ── */
+.ctc-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px 8px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  gap: 12px;
+}
+
+.ctc-context-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ctc-context-label {
+  font-size: 10px;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ctc-context-track {
+  width: 80px;
+  height: 5px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.ctc-context-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: #4ade80;
+  transition: width 0.3s ease, background 0.3s;
+}
+.ctc-context-fill.ctc-ctx-warn   { background: #facc15; }
+.ctc-context-fill.ctc-ctx-danger { background: #f87171; }
+
+.ctc-context-pct {
+  font-size: 10px;
+  color: #666;
+  min-width: 28px;
+}
+
+.ctc-hint {
+  font-size: 10px;
+  color: #555;
+  text-align: right;
+  flex: 1;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
